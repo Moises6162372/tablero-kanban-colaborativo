@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id             String    @id @default(uuid())
+  correo         String    @unique
+  nombre         String
+  hashContrasena String
+  creadoEn       DateTime  @default(now())
+  actualizadoEn  DateTime  @updatedAt
+
+  tablerosPropios Tablero[] @relation("PropietarioTablero")
+  membresias      Miembro[]
+}
+
+model Tablero {
+  id            String    @id @default(uuid())
+  nombre        String
+  propietarioId String
+  revision      Int       @default(1)
+  creadoEn      DateTime  @default(now())
+  actualizadoEn DateTime  @updatedAt
+
+  propietario Usuario   @relation("PropietarioTablero", fields: [propietarioId], references: [id], onDelete: Cascade)
+  miembros    Miembro[]
+  columnas    Columna[]
+
+  @@index([propietarioId])
+}
+
+model Miembro {
+  id        String   @id @default(uuid())
+  tableroId String
+  usuarioId String
+  creadoEn  DateTime @default(now())
+
+  tablero Tablero @relation(fields: [tableroId], references: [id], onDelete: Cascade)
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@unique([tableroId, usuarioId])
+  @@index([usuarioId])
+}
+
+model Columna {
+  id            String    @id @default(uuid())
+  tableroId     String
+  nombre        String
+  posicion      Int
+  creadoEn      DateTime  @default(now())
+  actualizadoEn DateTime  @updatedAt
+
+  tablero  Tablero   @relation(fields: [tableroId], references: [id], onDelete: Cascade)
+  tarjetas Tarjeta[]
+
+  @@unique([tableroId, posicion])
+  @@index([tableroId])
+}
+
+model Tarjeta {
+  id            String   @id @default(uuid())
+  columnaId     String
+  titulo        String
+  descripcion   String   @default("")
+  posicion      Int
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
+
+  columna Columna @relation(fields: [columnaId], references: [id], onDelete: Cascade)
+
+  @@unique([columnaId, posicion])
+  @@index([columnaId])
+}

@@ -1,0 +1,119 @@
+.tablero {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1.25rem;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.75rem;
+}
+
+.tablero > .columna {
+  flex: 0 0 324px;
+}
+
+.tablero__nueva-columna {
+  flex: 0 0 280px;
+}
+
+.tablero__boton-agregar-columna {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 2px dashed #94a3b8;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tablero__boton-agregar-columna:hover {
+  background-color: #e2e8f0;
+  border-color: #64748b;
+}
+
+.tablero__form-columna {
+  background-color: #e2e8f0;
+  border-radius: 12px;
+  padding: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tablero__entrada-columna {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+.tablero__entrada-columna:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: -1px;
+  border-color: #3b82f6;
+}
+
+.tablero__error-columna {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #dc2626;
+}
+
+.tablero__acciones-columna {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tablero__btn-columna {
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tablero__btn-columna:hover {
+  background-color: #cbd5e1;
+}
+
+.tablero__btn-columna--primario {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.tablero__btn-columna--primario:hover {
+  background-color: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .tablero {
+    gap: 0.875rem;
+  }
+
+  .tablero > .columna {
+    flex: 0 0 min(300px, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+  }
+
+  .tablero__nueva-columna {
+    flex: 0 0 min(280px, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+  }
+}

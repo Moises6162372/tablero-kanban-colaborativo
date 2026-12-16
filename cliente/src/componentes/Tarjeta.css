@@ -1,0 +1,141 @@
+.tarjeta {
+  width: 100%;
+  max-width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem 1.125rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  touch-action: pan-x pan-y;
+}
+
+.tarjeta--arrastrando {
+  opacity: 0.35;
+  border-style: dashed;
+  border-color: #94a3b8;
+}
+
+.tarjeta--overlay {
+  width: min(300px, calc(100vw - 3rem));
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
+  border-color: #3b82f6;
+  cursor: grabbing;
+}
+
+.tarjeta__encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tarjeta__titulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  flex: 1;
+  min-width: 0;
+}
+
+.tarjeta__asa {
+  flex-shrink: 0;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarjeta__asa:hover {
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.tarjeta__asa:active {
+  cursor: grabbing;
+}
+
+.tarjeta__descripcion {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.tarjeta__pie {
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.tarjeta__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tarjeta__confirmacion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tarjeta__confirmacion-texto {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.tarjeta__boton {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tarjeta__boton:hover {
+  background-color: #e2e8f0;
+}
+
+.tarjeta__boton--peligro-suave {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background-color: #fef2f2;
+}
+
+.tarjeta__boton--peligro-suave:hover {
+  background-color: #fee2e2;
+}
+
+.tarjeta__boton--peligro {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.tarjeta__boton--peligro:hover {
+  background-color: #b91c1c;
+}

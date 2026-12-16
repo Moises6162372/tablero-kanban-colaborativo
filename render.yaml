@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: tablero-kanban-colaborativo
+    runtime: node
+    plan: free
+    numInstances: 1
+    healthCheckPath: /api/salud
+    buildCommand: >-
+      cd cliente && npm ci && npm run build &&
+      cd ../servidor && npm ci && npx prisma generate && npm run build
+    preDeployCommand: cd servidor && npx prisma migrate deploy
+    startCommand: cd servidor && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kanban-postgres
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ORIGEN_CLIENTE
+        sync: false
+
+databases:
+  - name: kanban-postgres
+    plan: free
+    databaseName: kanban_colaborativo
+    user: kanban_user

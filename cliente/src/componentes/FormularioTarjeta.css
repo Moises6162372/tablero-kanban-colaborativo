@@ -1,0 +1,77 @@
+.formulario-tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.formulario-tarjeta__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.formulario-tarjeta__entrada,
+.formulario-tarjeta__area {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+.formulario-tarjeta__entrada:focus,
+.formulario-tarjeta__area:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: -1px;
+  border-color: #3b82f6;
+}
+
+.formulario-tarjeta__area {
+  resize: vertical;
+}
+
+.formulario-tarjeta__error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #dc2626;
+}
+
+.formulario-tarjeta__acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.formulario-tarjeta__boton {
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formulario-tarjeta__boton--primario {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.formulario-tarjeta__boton--primario:hover {
+  background-color: #1d4ed8;
+}
+
+.formulario-tarjeta__boton--secundario {
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.formulario-tarjeta__boton--secundario:hover {
+  background-color: #cbd5e1;
+}

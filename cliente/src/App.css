@@ -1,0 +1,85 @@
+.pagina {
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.pagina__encabezado {
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pagina__titulo {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pagina__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pagina__usuario {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  margin-right: 0.25rem;
+}
+
+.pagina__boton-nav {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pagina__boton-nav:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+
+.pagina__boton-nav--peligro {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background-color: #fef2f2;
+}
+
+.pagina__boton-nav--peligro:hover:not(:disabled) {
+  background-color: #fee2e2;
+}
+
+.pagina__contenido {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .pagina {
+    padding: 0.75rem 1rem;
+    gap: 1rem;
+  }
+
+  .pagina__titulo {
+    font-size: 1.25rem;
+  }
+}
