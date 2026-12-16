@@ -12,7 +12,7 @@ import { requerirAutenticacion } from "./middlewares/autenticacion.js";
 import { verificarOrigenEscritura } from "./middlewares/verificarOrigen.js";
 
 const directorioActual = path.dirname(fileURLToPath(import.meta.url));
-const rutaDistCliente = path.resolve(directorioActual, "../../..", "cliente", "dist");
+const rutaDistCliente = path.resolve(directorioActual, "../..", "cliente", "dist");
 
 export function crearApp() {
   const app = express();
