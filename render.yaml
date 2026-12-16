@@ -6,8 +6,8 @@ services:
     numInstances: 1
     healthCheckPath: /api/salud
     buildCommand: >-
-      cd cliente && npm ci && npm run build &&
-      cd ../servidor && npm ci && npx prisma generate && npm run build
+      cd cliente && npm ci --include=dev && npm run build &&
+      cd ../servidor && npm ci --include=dev && npx prisma generate && npm run build
     startCommand: cd servidor && npx prisma migrate deploy && npm start
     envVars:
       - key: NODE_ENV
